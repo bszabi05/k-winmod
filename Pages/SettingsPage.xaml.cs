@@ -23,6 +23,7 @@ namespace MyTool.Pages
             CurrentVersionBadge.Text = AppInfo.DisplayVersion;
         }
 
+        // Queries GitHub Releases API for newer versions
         private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
         {
             CheckUpdatesButton.IsEnabled = false;
@@ -59,6 +60,7 @@ namespace MyTool.Pages
             UpdateService.OpenUrl(_latestReleaseUrl);
         }
 
+        // Opens the Logs folder in Windows Explorer
         private void OpenLogs_Click(object sender, RoutedEventArgs e)
         {
             try

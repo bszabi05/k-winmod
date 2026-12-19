@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using MyTool.Services;
 
-namespace MyTool
+namespace MyTool.Pages
 {
     public partial class OptimizationPage : Page
     {

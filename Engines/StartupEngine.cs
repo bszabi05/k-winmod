@@ -18,6 +18,9 @@ namespace MyTool.Engines
         private const string ApprovedRun32Path = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run32";
         private const string ApprovedFolderPath = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder";
 
+        /// <summary>
+        /// Scans HKCU, HKLM, WOW6432Node Run keys and Startup folders for autostart items.
+        /// </summary>
         public async Task<List<StartupItem>> GetStartupItemsAsync()
         {
             return await Task.Run(() =>
@@ -152,6 +155,9 @@ namespace MyTool.Engines
             return true;
         }
 
+        /// <summary>
+        /// Updates the 12-byte StartupApproved binary value so Task Manager stays in sync.
+        /// </summary>
         public async Task<bool> SetStartupItemEnabledAsync(StartupItem item, bool enable)
         {
             return await Task.Run(() =>
@@ -191,6 +197,9 @@ namespace MyTool.Engines
             });
         }
 
+        /// <summary>
+        /// Permanently removes the startup item from its Run key or Startup folder and cleans up StartupApproved.
+        /// </summary>
         public async Task<bool> DeleteStartupItemAsync(StartupItem item)
         {
             return await Task.Run(() =>

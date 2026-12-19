@@ -11,9 +11,8 @@ namespace MyTool.Services
         private readonly SystemEngine _systemEngine = new SystemEngine();
 
 
-        public async Task<bool> RestartTouchpadDriverAsync()
+        public async Task<(bool Success, string Message)> RestartTouchpadDriverAsync()
         {
-
             return await _hardwareEngine.RestartTouchpadDriverAsync();
         }
 
@@ -42,7 +41,7 @@ namespace MyTool.Services
             return await _hardwareEngine.ClearPrintSpoolerAsync();
         }
 
-        public async Task<bool> RestartBluetoothAsync()
+        public async Task<(bool Success, string Message)> RestartBluetoothAsync()
         {
             return await _hardwareEngine.RestartBluetoothAsync();
         }

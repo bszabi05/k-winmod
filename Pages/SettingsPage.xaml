@@ -31,7 +31,7 @@
                                 <FontIcon Glyph="&#xE895;" Foreground="#A3E635" FontSize="16" FontFamily="Segoe MDL2 Assets"/>
                                 <TextBlock Text="GitHub Release Checker" Foreground="#F4F4F5" FontSize="15" FontWeight="SemiBold"/>
                                 <Border Background="#1A1A22" BorderBrush="#2D2D3D" BorderThickness="1" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                                    <TextBlock x:Name="CurrentVersionBadge" Text="v0.2.0-beta" Foreground="#A3E635" FontSize="11" FontFamily="Consolas"/>
+                                    <TextBlock x:Name="CurrentVersionBadge" Text="v1.0.0" Foreground="#A3E635" FontSize="11" FontFamily="Consolas"/>
                                 </Border>
                             </StackPanel>
                             <TextBlock x:Name="UpdateStatusText" Text="Verify if a newer version of K-WinMod is available on GitHub." FontSize="12" Foreground="#71717A" TextWrapping="Wrap"/>
@@ -87,7 +87,7 @@
                                 <FontIcon Glyph="&#xE946;" Foreground="#A3E635" FontSize="16" FontFamily="Segoe MDL2 Assets"/>
                                 <TextBlock Text="K-WinMod System Utility" Foreground="#F4F4F5" FontSize="15" FontWeight="SemiBold"/>
                             </StackPanel>
-                            <TextBlock Text="Developed by bszabi05 • Open-source under MIT License. Built with WinUI 3 &amp; .NET 8." FontSize="12" Foreground="#71717A" TextWrapping="Wrap"/>
+                            <TextBlock Text="Developed by kotrabdev • Open-source under MIT License. Built with WinUI 3 &amp; .NET 8." FontSize="12" Foreground="#71717A" TextWrapping="Wrap"/>
                         </StackPanel>
 
                         <Button Grid.Column="1" Click="OpenGitHub_Click" Content="GitHub Repository" Width="150" Background="#1A1A22" Foreground="#F4F4F5" BorderBrush="#2D2D3D" CornerRadius="6" VerticalAlignment="Center"/>

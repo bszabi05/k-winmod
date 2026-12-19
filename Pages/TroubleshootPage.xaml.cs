@@ -109,6 +109,23 @@ public partial class TroubleshootPage : Page
         }
     }
 
+    // Displays a confirmation dialog before executing impactful system operations
+    private async Task<bool> ConfirmActionAsync(string title, string content, string confirmButtonText = "Proceed")
+    {
+        var dialog = new ContentDialog
+        {
+            Title = title,
+            Content = content,
+            PrimaryButtonText = confirmButtonText,
+            CloseButtonText = "Cancel",
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = this.XamlRoot
+        };
+
+        var result = await dialog.ShowAsync();
+        return result == ContentDialogResult.Primary;
+    }
+
     private async void FixTouchpad_Click(object sender, RoutedEventArgs e)
     {
         TouchpadFixButton.IsEnabled = false;
@@ -117,17 +134,17 @@ public partial class TroubleshootPage : Page
 
         MainWindow.Instance.ShowNotification("Executing hardware cycle on Touchpad...");
 
-        bool success = await _troubleshootService.RestartTouchpadDriverAsync();
+        var (success, message) = await _troubleshootService.RestartTouchpadDriverAsync();
 
         if (success)
         {
             TouchpadFixButton.Content = "Success!";
-            MainWindow.Instance.ShowNotification("Touchpad device successfully restarted!");
+            MainWindow.Instance.ShowNotification(message);
         }
         else
         {
             TouchpadFixButton.Content = "Failed";
-            MainWindow.Instance.ShowNotification("Touchpad fix failed. Ensure Admin rights.");
+            MainWindow.Instance.ShowNotification(message);
         }
 
         await UpdateTouchpadWarningStatusAsync();
@@ -169,6 +186,14 @@ public partial class TroubleshootPage : Page
 
     private async void FixExplorer_Click(object sender, RoutedEventArgs e)
     {
+        if (!await ConfirmActionAsync(
+            "Restart Taskbar & Explorer",
+            "This will briefly close your taskbar, desktop icons, and any open File Explorer windows before restarting them.\n\nDo you want to continue?",
+            "Restart Explorer"))
+        {
+            return;
+        }
+
         ExplorerFixButton.IsEnabled = false;
         ExplorerProgress.IsActive = true;
         ExplorerFixButton.Content = "Fixing...";
@@ -197,6 +222,14 @@ public partial class TroubleshootPage : Page
 
     private async void FixNetwork_Click(object sender, RoutedEventArgs e)
     {
+        if (!await ConfirmActionAsync(
+            "Reset Network Adapters",
+            "This will reset Winsock, IP stacks, and renew your DHCP lease. Active internet connections and downloads will be temporarily interrupted.\n\nDo you want to continue?",
+            "Reset Network"))
+        {
+            return;
+        }
+
         NetworkFixButton.IsEnabled = false;
         NetworkProgress.IsActive = true;
         NetworkFixButton.Content = "Fixing...";
@@ -259,17 +292,17 @@ public partial class TroubleshootPage : Page
 
         MainWindow.Instance.ShowNotification("Restarting Bluetooth service...");
 
-        bool success = await _troubleshootService.RestartBluetoothAsync();
+        var (success, message) = await _troubleshootService.RestartBluetoothAsync();
 
         if (success)
         {
             BluetoothFixButton.Content = "Success!";
-            MainWindow.Instance.ShowNotification("Bluetooth service restarted successfully!");
+            MainWindow.Instance.ShowNotification(message);
         }
         else
         {
             BluetoothFixButton.Content = "Failed";
-            MainWindow.Instance.ShowNotification("Failed to restart Bluetooth service.");
+            MainWindow.Instance.ShowNotification(message);
         }
 
         await Task.Delay(2000);
@@ -309,6 +342,14 @@ public partial class TroubleshootPage : Page
 
     private async void FixSfc_Click(object sender, RoutedEventArgs e)
     {
+        if (!await ConfirmActionAsync(
+            "Repair System Files (SFC / DISM)",
+            "Running DISM and System File Checker scans Windows image integrity and may take several minutes to complete.\n\nDo you want to start the scan?",
+            "Start Repair"))
+        {
+            return;
+        }
+
         SfcFixButton.IsEnabled = false;
         SfcProgress.IsActive = true;
         SfcFixButton.Content = "Fixing...";
@@ -337,6 +378,14 @@ public partial class TroubleshootPage : Page
 
     private async void FixGpu_Click(object sender, RoutedEventArgs e)
     {
+        if (!await ConfirmActionAsync(
+            "Reset Graphics Driver",
+            "Restarting your GPU display adapter will cause your screen to briefly flicker or go black for 1–2 seconds.\n\nDo you want to continue?",
+            "Reset GPU"))
+        {
+            return;
+        }
+
         GpuFixButton.IsEnabled = false;
         GpuProgress.IsActive = true;
         GpuFixButton.Content = "Fixing...";

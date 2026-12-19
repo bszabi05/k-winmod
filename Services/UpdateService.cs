@@ -8,7 +8,7 @@ namespace MyTool.Services
 {
     public static class AppInfo
     {
-        public const string CurrentVersion = "0.2.0-beta";
+        public const string CurrentVersion = "1.0.0";
         public const string DisplayVersion = "v" + CurrentVersion;
         public const string GitHubRepoUrl = "https://github.com/bszabi05/k-winmod";
         public const string GitHubReleasesApiUrl = "https://api.github.com/repos/bszabi05/k-winmod/releases?per_page=5";
@@ -37,6 +37,9 @@ namespace MyTool.Services
             _httpClient.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         }
 
+        /// <summary>
+        /// Queries the GitHub Releases API to check whether a newer version of K-WinMod is available.
+        /// </summary>
         public async Task<UpdateCheckResult> CheckForUpdatesAsync()
         {
             try
@@ -87,6 +90,9 @@ namespace MyTool.Services
             }
         }
 
+        /// <summary>
+        /// Compares semantic version strings (handling 'v' prefixes and '-beta' pre-release tags).
+        /// </summary>
         public static bool IsNewerVersion(string remoteTag, string currentVersion)
         {
             if (string.IsNullOrWhiteSpace(remoteTag)) return false;
@@ -116,6 +122,9 @@ namespace MyTool.Services
             return (parsed, isPre);
         }
 
+        /// <summary>
+        /// Opens the specified URL in the user's default web browser.
+        /// </summary>
         public static void OpenUrl(string url)
         {
             try

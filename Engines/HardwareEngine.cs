@@ -10,7 +10,7 @@ namespace MyTool.Engines
         /// <summary>
         /// Find and restart I2C HID device
         /// </summary>
-        public async Task<bool> RestartTouchpadDriverAsync()
+        public async Task<(bool Success, string Message)> RestartTouchpadDriverAsync()
         {
             return await Task.Run(async () =>
             {
@@ -30,7 +30,7 @@ namespace MyTool.Engines
                     };
 
                     string instanceIdOutput = "";
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -42,7 +42,7 @@ namespace MyTool.Engines
                     if (string.IsNullOrWhiteSpace(instanceIdOutput))
                     {
                         LoggerService.LogInfo("Touchpad driver reset aborted: No I2C HID devices found on this system.");
-                        return false;
+                        return (false, "No I2C HID touchpad device detected on this PC.");
                     }
 
                     string[] ids = instanceIdOutput.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
@@ -54,7 +54,7 @@ namespace MyTool.Engines
                     if (!disableResult)
                     {
                         LoggerService.LogError($"Failed to disable device: {targetId}");
-                        return false;
+                        return (false, "Failed to disable touchpad device. Ensure Admin rights.");
                     }
 
                     await Task.Delay(1000);
@@ -64,18 +64,18 @@ namespace MyTool.Engines
                     if (enableResult)
                     {
                         LoggerService.LogInfo("Touchpad hardware cycle executed successfully.");
+                        return (true, "Touchpad device successfully restarted!");
                     }
                     else
                     {
                         LoggerService.LogError($"Failed to re-enable device: {targetId}");
+                        return (false, "Failed to re-enable touchpad device. Ensure Admin rights.");
                     }
-
-                    return enableResult;
                 }
                 catch (Exception ex)
                 {
                     LoggerService.LogError("Critical error during Touchpad driver reset", ex);
-                    return false;
+                    return (false, $"Error: {ex.Message}");
                 }
             });
         }
@@ -96,7 +96,7 @@ namespace MyTool.Engines
                     CreateNoWindow = true
                 };
 
-                using (Process pnpProcess = Process.Start(pnpInfo))
+                using (Process? pnpProcess = Process.Start(pnpInfo))
                 {
                     if (pnpProcess != null)
                     {
@@ -139,7 +139,7 @@ namespace MyTool.Engines
                     };
 
                     string output = "";
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -195,7 +195,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -253,7 +253,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -285,7 +285,7 @@ namespace MyTool.Engines
         /// <summary>
         /// Restarts the Windows Bluetooth Support Service (bthserv).
         /// </summary>
-        public async Task<bool> RestartBluetoothAsync()
+        public async Task<(bool Success, string Message)> RestartBluetoothAsync()
         {
             return await Task.Run(() =>
             {
@@ -293,7 +293,7 @@ namespace MyTool.Engines
                 {
                     LoggerService.LogInfo("Starting Bluetooth service restart...");
 
-                    string psCommand = "Restart-Service -Name 'bthserv' -Force";
+                    string psCommand = "$svc = Get-Service -Name 'bthserv' -ErrorAction SilentlyContinue; if (-not $svc) { exit 404 }; Restart-Service -Name 'bthserv' -Force";
 
                     ProcessStartInfo psInfo = new ProcessStartInfo
                     {
@@ -305,28 +305,34 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
                             psProcess.WaitForExit();
-                            bool success = psProcess.ExitCode == 0;
-                            if (success)
+                            if (psProcess.ExitCode == 0)
+                            {
                                 LoggerService.LogInfo("Bluetooth service restarted successfully.");
-                            else
-                                LoggerService.LogError($"Bluetooth service restart failed with exit code: {psProcess.ExitCode}");
+                                return (true, "Bluetooth service restarted successfully!");
+                            }
+                            if (psProcess.ExitCode == 404)
+                            {
+                                LoggerService.LogInfo("Bluetooth service restart aborted: bthserv not found.");
+                                return (false, "No Bluetooth hardware or service detected on this PC.");
+                            }
 
-                            return success;
+                            LoggerService.LogError($"Bluetooth service restart failed with exit code: {psProcess.ExitCode}");
+                            return (false, "Failed to restart Bluetooth service. Ensure Admin rights.");
                         }
                     }
                 }
                 catch (Exception ex)
                 {
                     LoggerService.LogError("Critical error during Bluetooth service restart", ex);
-                    return false;
+                    return (false, $"Error: {ex.Message}");
                 }
 
-                return false;
+                return (false, "Could not start PowerShell process.");
             });
         }
 
@@ -360,7 +366,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {

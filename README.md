@@ -1,6 +1,6 @@
 ﻿# K-WinMod
 
-[![Version](https://img.shields.io/badge/version-0.2.0--beta-green.svg) ](https://github.com/bszabi05/k-winmod)[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-green.svg) ](https://github.com/bszabi05/k-winmod)[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue.svg)]()
 
 **K-WinMod** is an ultra-fast, minimalist, and modern system utility designed to clean, speed up, and fine-tune your Windows 10 or 11 operating system. It provides a centralized, lightweight dashboard where users can instantly reclaim system resources, eliminate unwanted operating system clutter, and boost overall responsiveness with a single click—all wrapped in a sleek, dark-themed user interface with sharp neon green accents.
@@ -16,6 +16,7 @@ The application is built to deliver a transparent and safe optimization experien
 ### 🧹 System Speedups & Performance
 * **1-Click Smart Boost:** Runs RAM trimming, temporary file cleanup, and DNS cache flushing concurrently right from the Dashboard for instant responsiveness.
 * **Startup Apps Manager:** View, enable, disable (via native Windows `StartupApproved` registry keys), or permanently remove programs that launch when Windows starts.
+* **Windows App Debloater:** Safely uninstall pre-installed Windows 10/11 bloatware apps (Cortana, Solitaire, Xbox Game Bar, Clipchamp, Bing News/Weather, etc.) while protecting core system components.
 * **Ultimate Performance Power Scheme:** Instantly unlocks and activates the hidden Windows Ultimate Performance power plan to eliminate micro-latencies and boost responsiveness.
 * **Windows Game Mode Control:** Easily toggle Windows Game Mode to prioritize CPU and GPU resources for gaming.
 * **Free Up RAM Memory:** Instantly clears out wasted memory from background apps to give your games and heavy software more breathing room.
@@ -40,13 +41,13 @@ The application is built to deliver a transparent and safe optimization experien
 * **Framework:** WinUI 3 (Windows App SDK 1.5)
 * **Language:** C# 12 / .NET 8
 * **Design Language:** Fluent Design (Dark mode with custom neon green `#A3E635` accents & Mica backdrop)
-* **Architecture:** Layered architecture (UI Pages → `OptimizationService` / `TroubleshootService` / `StartupService` / `UpdateService` → Core Engines)
+* **Architecture:** Layered architecture (UI Pages → Services → Core Engines)
 
 ---
 ## 📦 Installation & Download
 
-### 📥 Direct Download
-You can always download the latest compiled, portable version of the application directly from the GitHub Releases page:
+### 📥 Direct Download & Installer
+You can download the **Windows Installer** (`K-WinMod-v1.0.0-Setup.exe`) or the **Portable Archive** (`K-WinMod-v1.0.0-x64.zip` with a clean `K-WinMod.exe` + `bin/` + `Logs/` layout) directly from the GitHub Releases page:
 👉 **[Download K-WinMod Latest Release](https://github.com/bszabi05/k-winmod/releases)**
 
 ---

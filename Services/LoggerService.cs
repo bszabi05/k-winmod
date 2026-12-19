@@ -6,8 +6,23 @@ namespace MyTool.Services
 {
     public static class LoggerService
     {
-        private static readonly string LogDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Logs");
+        private static readonly string LogDirectory = ResolveLogDirectory();
         private static readonly object LockObject = new object();
+
+        // When deployed inside a 'bin' subfolder, place Logs in the parent root folder
+        private static string ResolveLogDirectory()
+        {
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (Path.GetFileName(baseDir).Equals("bin", StringComparison.OrdinalIgnoreCase))
+            {
+                DirectoryInfo? parent = Directory.GetParent(baseDir);
+                if (parent != null)
+                {
+                    return Path.Combine(parent.FullName, "Logs");
+                }
+            }
+            return Path.Combine(baseDir, "Logs");
+        }
 
        
         static LoggerService()

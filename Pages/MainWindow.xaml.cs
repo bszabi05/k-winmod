@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MyTool.Pages;
 using MyTool.Services;
 using System;
 using System.Collections.Generic;
@@ -84,24 +85,13 @@ namespace MyTool
 
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && btn.Tag != null)
+            if (sender is Button btn && btn.Tag is string pageName)
             {
-                string pageName = btn.Tag.ToString();
-
-                Type pageType = Type.GetType($"MyTool.{pageName}");
-
-                if (pageType == null)
-                {
-                    pageType = Type.GetType($"MyTool.Pages.{pageName}");
-                }
+                Type? pageType = Type.GetType($"MyTool.Pages.{pageName}");
 
                 if (pageType != null)
                 {
                     ContentFrame.Navigate(pageType);
-                }
-                else
-                {
-               ///     ShowNotification($"Error: Could not find page type for MyTool.Pages.{pageName}");
                 }
             }
         }

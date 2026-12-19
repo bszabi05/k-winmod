@@ -2,6 +2,9 @@ using Microsoft.Win32;
 
 namespace MyTool.Models
 {
+    /// <summary>
+    /// Represents a Windows startup entry from Registry Run keys or Startup folders.
+    /// </summary>
     public class StartupItem
     {
         public string Name { get; set; } = string.Empty;

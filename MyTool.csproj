@@ -16,6 +16,17 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <SelfContained>true</SelfContained>
     <WinUISDKReferences>true</WinUISDKReferences>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Installer\**;Release\**</DefaultItemExcludes>
+
+    <!-- Windows PE & Assembly Metadata -->
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>K-WinMod</Product>
+    <Company>kotrabdev</Company>
+    <Authors>kotrabdev</Authors>
+    <Description>Ultra-fast, minimalist Windows 10/11 system optimization, debloater, startup manager, and diagnostic utility.</Description>
+    <Copyright>Copyright © 2026 kotrabdev</Copyright>
   </PropertyGroup>
 
   <ItemGroup>

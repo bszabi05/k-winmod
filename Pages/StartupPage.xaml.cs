@@ -68,6 +68,7 @@ namespace MyTool.Pages
             MainWindow.Instance.ShowNotification("Startup list refreshed.");
         }
 
+        // Handles enable/disable toggle changes while ignoring initial DataTemplate binding events
         private async void ItemToggle_Toggled(object sender, RoutedEventArgs e)
         {
             if (_isLoading || sender is not ToggleSwitch toggle || !toggle.IsLoaded || toggle.Tag is not StartupItem item)
@@ -98,6 +99,7 @@ namespace MyTool.Pages
             toggle.IsEnabled = true;
         }
 
+        // Confirms and permanently removes the selected startup item
         private async void DeleteItem_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not StartupItem item)

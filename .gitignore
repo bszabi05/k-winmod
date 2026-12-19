@@ -780,3 +780,6 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/csharp,visualstudiocode,visualstudio,windows,aspnetcore,batch
 
+
+# K-WinMod Release staging
+Release/

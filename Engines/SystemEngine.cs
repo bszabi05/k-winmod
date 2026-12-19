@@ -38,7 +38,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -83,7 +83,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -131,7 +131,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -181,7 +181,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {
@@ -311,7 +311,7 @@ namespace MyTool.Engines
                     CreateNoWindow = true
                 };
 
-                using (Process proc = Process.Start(psi))
+                using (Process? proc = Process.Start(psi))
                 {
                     if (proc != null)
                     {
@@ -354,7 +354,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {

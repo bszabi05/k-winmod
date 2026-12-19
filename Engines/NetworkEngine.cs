@@ -30,7 +30,7 @@ namespace MyTool.Engines
                         WindowStyle = ProcessWindowStyle.Hidden
                     };
 
-                    using (Process p = Process.Start(psi))
+                    using (Process? p = Process.Start(psi))
                     {
                         if (p != null)
                         {
@@ -79,7 +79,7 @@ namespace MyTool.Engines
                         CreateNoWindow = true
                     };
 
-                    using (Process psProcess = Process.Start(psInfo))
+                    using (Process? psProcess = Process.Start(psInfo))
                     {
                         if (psProcess != null)
                         {

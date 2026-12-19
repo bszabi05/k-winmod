@@ -4,13 +4,29 @@ Here you can track all the updates and new features added to **K-WinMod** in pla
 
 ---
 
+## [1.0.0] - 2026-12-19 (Stable Release)
+
+### 🌟 New Features
+* **Windows App Debloater:** Added a dedicated **App Debloater** page to safely scan and uninstall pre-installed Windows 10/11 bloatware (`Cortana`, `Copilot`, `Bing News/Weather/Search`, `Xbox Game Bar/App/TCUI`, `Solitaire`, `Clipchamp`, `3D Viewer`, `Paint 3D`, `Phone Link`, `Feedback Hub`, etc.) while protecting core Windows components.
+* **Clean Release Structure & Windows Installer:**
+  *Restructured the distribution layout into a clean root `K-WinMod.exe` launcher, `bin/` runtime directory, and `Logs/` output directory (`build-release.ps1`).
+  *Added an Inno Setup script (`Installer/setup.iss`) to generate `K-WinMod-v1.0.0-Setup.exe` with Start Menu, Desktop shortcut, and native Windows uninstaller support.
+
+### 🛡️ Safety, Stability & Code Quality
+* **Confirmation Dialogs (`ContentDialog`):** Added safety confirmation prompts before impactful troubleshooting actions (*Reset Network Adapters*, *Reset Graphics Driver*, *Repair System Files SFC/DISM*, *Restart Taskbar & Explorer*).
+* **Smart Hardware Feedback:** Improved diagnostic messages when hardware is not present on desktop PCs (e.g., Touchpad or Bluetooth unavailable).
+* **Zero Compiler Warnings & Unified Namespaces:** Resolved all 36 `CS8600` nullability warnings and unified all UI pages under the `MyTool.Pages` namespace.
+* **Windows PE & Assembly Metadata:** Added full `Product`, `Company`, `Copyright`, and `Version` metadata to `MyTool.csproj` and the root launcher.
+
+---
+
 ## [0.2.0-beta] - 2026-11-25
 
 ### 🌟 New Features
-* **🚀 Startup Apps Manager:** Added a brand-new `Startup Apps` page to view, enable, disable, or permanently remove programs that run automatically when Windows boots. Uses Windows' native `StartupApproved` binary registry keys (`Run`, `Run32`, `StartupFolder`) so changes stay completely in sync with Task Manager.
-* **⚡ 1-Click Smart Boost (Dashboard):** Added a prominent Smart Boost hero banner to the Dashboard that concurrently trims idle process RAM, purges temporary junk files, and flushes DNS cache in one click, immediately refreshing live resource gauges.
-* **🛡️ System Restore Checkpoints:** Added a System Protection & Backup card to the Troubleshoot page. Creates Windows System Restore Points on demand (automatically enabling System Protection if disabled and bypassing the 24-hour rate limit) and includes a quick-launch button for the native Windows System Restore wizard (`rstrui.exe`).
-* **⚙️ Settings & GitHub Update Checker:** Added a `Settings & Info` page with an automatic background and manual GitHub Release checker (displaying a notification badge when a new version is available), one-click `Logs/` folder opening, and log cleanup controls.
+*  **Startup Apps Manager:** Added a brand-new `Startup Apps` page to view, enable, disable, or permanently remove programs that run automatically when Windows boots. Uses Windows' native `StartupApproved` binary registry keys (`Run`, `Run32`, `StartupFolder`) so changes stay completely in sync with Task Manager.
+*  **Click Smart Boost (Dashboard):** Added a prominent Smart Boost hero banner to the Dashboard that concurrently trims idle process RAM, purges temporary junk files, and flushes DNS cache in one click, immediately refreshing live resource gauges.
+*  **System Restore Checkpoints:** Added a System Protection & Backup card to the Troubleshoot page. Creates Windows System Restore Points on demand (automatically enabling System Protection if disabled and bypassing the 24-hour rate limit) and includes a quick-launch button for the native Windows System Restore wizard (`rstrui.exe`).
+*  **Settings & GitHub Update Checker:** Added a `Settings & Info` page with an automatic background and manual GitHub Release checker (displaying a notification badge when a new version is available), one-click `Logs/` folder opening, and log cleanup controls.
 
 ### 🔧 Fixes & Improvements
 * **Safe Temp Cleanup:** Updated `DiskEngine` to preserve `MSBuildTemp` inside `%TEMP%`, preventing cleanup runs from interfering with active Visual Studio / MSBuild sessions.
